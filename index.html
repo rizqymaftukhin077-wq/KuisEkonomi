@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekonomi Kelas 12</title>
+<style>
+:root{--p:#6750a4;--op:#fff;--pc:#eaddff;--opc:#21005d;--sc:#e8def8;--s:#fef7ff;--sv:#f3edf7;--t:#1d1b20;--tv:#49454f;--ol:#cac4d0;--ok:#146c2e;--okc:#c8f2d1;--er:#b3261e;--erc:#f9dedc;--g:linear-gradient(135deg,#eaddff,#d0e4ff 60%,#c8f2d1)}
+@media(prefers-color-scheme:dark){:root{--p:#d0bcff;--op:#381e72;--pc:#4f378b;--opc:#eaddff;--sc:#4a4458;--s:#141218;--sv:#211f26;--t:#e6e0e9;--tv:#cac4d0;--ol:#49454f;--ok:#7edc94;--okc:#0f3b1c;--er:#f2b8b5;--erc:#601410;--g:linear-gradient(135deg,#2b2447,#1e2b3f 60%,#17301f)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100dvh;font-family:Roboto,system-ui,sans-serif;background:var(--g) fixed,var(--s);color:var(--t);display:flex;justify-content:center}
+#app{width:100%;max-width:640px;min-height:100dvh;display:flex;flex-direction:column;padding:14px 14px 100px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top h1{flex:1;margin:0;font-size:19px;font-weight:500}
+.chip{background:var(--sc);padding:6px 14px;border-radius:12px;font-size:13px;font-weight:500;white-space:nowrap}
+.chip.sc{background:var(--pc);color:var(--opc)}
+.bar{height:8px;border-radius:4px;background:var(--sc);overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--p);border-radius:4px;transition:width .4s}
+.card{background:var(--sv);border-radius:28px;padding:22px 18px;box-shadow:0 2px 8px #0002;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;background:var(--pc);color:var(--opc);border-radius:10px;padding:3px 12px;font-size:12px;font-weight:500;margin-bottom:10px}
+.q{font-size:17px;line-height:1.55;margin:0 0 16px;white-space:pre-line}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--t);background:var(--s);border:1.5px solid var(--ol);border-radius:18px;padding:12px 14px;margin:8px 0;cursor:pointer;transition:.18s}
+.opt:hover{border-color:var(--p);transform:translateY(-1px)}
+.opt b{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--sc);font-size:14px}
+.opt.ok{background:var(--okc);border-color:var(--ok);color:var(--ok);animation:pop .4s}
+.opt.ok b{background:var(--ok);color:var(--okc)}
+.opt.no{background:var(--erc);border-color:var(--er);color:var(--er);animation:shake .4s}
+.opt.no b{background:var(--er);color:var(--erc)}
+.locked .opt{pointer-events:none}
+.locked .opt:not(.ok):not(.no){opacity:.5}
+@keyframes pop{50%{transform:scale(1.03)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{display:none;margin-top:14px;animation:in .35s}
+.fb.ok,.fb.no{display:flex;gap:10px;align-items:flex-end}
+.av{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:32px;background:var(--p);color:var(--op);box-shadow:0 2px 6px #0003}
+.bub{padding:16px 20px;border-radius:24px 24px 24px 6px;font-size:18px;font-weight:500;line-height:1.4;box-shadow:0 3px 10px #0002;border:2px solid currentColor}
+.bub small{display:block;font-weight:700;font-size:13px;letter-spacing:.5px;margin-bottom:4px}
+.fb.ok .bub{background:var(--okc);color:var(--ok)}
+.fb.no .bub{background:var(--erc);color:var(--er)}
+.fb.ok .av{animation:pop .5s}
+.ex{display:none;margin-top:12px;padding:14px 16px;border-radius:18px;background:var(--sc);font-size:14.5px;line-height:1.5;animation:in .4s}
+.ex b{display:block;color:var(--p);margin-bottom:4px}
+textarea{width:100%;min-height:130px;padding:14px;border-radius:18px;border:1.5px solid var(--ol);background:var(--s);color:var(--t);font:inherit;resize:vertical}
+textarea:focus{outline:2px solid var(--p)}
+.key{display:none;margin-top:12px;padding:14px;border-radius:18px;background:var(--sc);font-size:14px;white-space:pre-line}
+.key.show{display:block;animation:in .3s}
+.btn{font:inherit;font-weight:500;border:0;border-radius:20px;padding:12px 26px;cursor:pointer;background:var(--p);color:var(--op);transition:.15s}
+.btn.t{background:var(--sc);color:var(--t)}
+.btn:active{transform:scale(.96)}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:14px;background:linear-gradient(transparent,var(--s) 60%)}
+.nav .btn{width:100%;max-width:612px;padding:16px;font-size:16px;box-shadow:0 4px 12px #0003;border-radius:22px;display:none}
+.nav .btn.show{display:block;animation:in .3s}
+.start,.end{text-align:center;padding:36px 22px}
+.emoji{font-size:64px}
+.start h2,.end h2{margin:8px 0;font-size:28px;font-weight:500}
+.start p{color:var(--tv)}
+.ring{position:relative;width:180px;height:180px;margin:10px auto}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14;stroke-linecap:round}
+.ring .bg{stroke:var(--sc)}
+.ring .fg{stroke:var(--p);stroke-dasharray:471;stroke-dashoffset:471;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:46px;font-weight:500}
+.stats{display:flex;gap:10px;margin:18px 0}
+.stats div{flex:1;border-radius:18px;padding:12px 4px;background:var(--sc);font-size:13px}
+.stats strong{display:block;font-size:24px}
+.stats .g{background:var(--okc);color:var(--ok)}.stats .r{background:var(--erc);color:var(--er)}
+.rv{text-align:left;margin-top:18px}
+.rv div{background:var(--s);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:13px}
+.rv em{color:var(--ok);font-style:normal;font-weight:500}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="nav"><button class="btn" id="nb"></button></div>
+<script>
+const MC=[
+["Akuntansi awalnya dikenal dengan sistem tata buku berpasangan (double entry book keeping), pertama kali dikenalkan oleh pakar matematika Italia bernama .....",["Luca Pacioli","Adam Smith","John Maynard Keynes","David Ricardo","Utomo Josodirdjo"],0],
+["Tahun 1494 Luca Pacioli menerbitkan buku Summa de Arithmetica, Geometrica, Proportioni et Proportionalita. Buku tersebut menjelaskan tentang .....",["Perkembangan sistem tata buku berpasangan","Praktik pembukuan berpasangan atau sistem continental","Praktik pembukuan dagang secara manual","Pencatatan akuntansi biaya dalam bentuk laporan","Perubahan sistem keuangan dari manual ke komputer"],1],
+["Pihak yang memerlukan informasi akuntansi untuk menentukan besarnya pajak yang dikenakan kepada perusahaan sesuai tarif yang berlaku adalah .....",["Kreditor","Karyawan","Pemerintah","Masyarakat","Pimpinan perusahaan"],2],
+["Bidang akuntansi yang berkaitan dengan pencatatan dan pelaporan keuangan perusahaan yang ditujukan terutama kepada pihak eksternal (investor, kreditur, pemerintah, pelanggan, pemasok, masyarakat) adalah .....",["Akuntansi manajemen","Akuntansi keuangan","Akuntansi biaya","Akuntansi perpajakan","Akuntansi pemeriksaan"],1],
+["Bidang akuntansi yang berhubungan dengan perencanaan, penetapan, dan pengendalian biaya selama proses produksi serta penetapan harga pokok barang setelah diproduksi .....",["Akuntansi manajemen","Akuntansi keuangan","Akuntansi biaya","Akuntansi perpajakan","Akuntansi anggaran"],2],
+["Akuntan yang menjalankan fungsi pemeriksaan secara bebas (independen) terhadap laporan keuangan perusahaan dan organisasi lain, dan hasilnya dinyatakan dalam laporan akuntansi yang berisi pendapat tentang kewajaran laporan keuangan yang diperiksanya adalah akuntan ....",["Intern","Manajemen","Pemerintah","Publik","Pendidik"],3],
+["Bu Sinta adalah pengajar mata pelajaran akuntansi di sekolah. Bu Sinta dapat juga dikatakan berprofesi sebagai akuntan .....",["Perusahaan","Pemerintah","Pendidik","Publik","Intern"],2],
+["Pemerintah adalah salah satu pihak pemakai informasi akuntansi. Pemerintah memerlukan informasi akuntansi dari perusahaan untuk .....",["Penetapan pimpinan perusahaan","Penyusunan data penjualan","Penentuan biaya produksi","Penetapan pajak","Penetapan jumlah pegawai perusahaan"],3],
+["Manfaat laporan keuangan bagi calon investor adalah .....",["Menentukan kebijakan perusahaan yang akan diambil","Memperhitungkan bagian laba atau deviden yang akan diterima","Mengetahui besar kecil laba perusahaan untuk menentukan nilai pajak","Memperhitungkan prospek usaha perusahaan sebelum menentukan investasi","Masukan untuk menambah atau mengurangi modal yang ditanamkan"],3],
+["Seorang akuntan publik dengan menjalankan tugas pemeriksaan laporan keuangan perusahaan harus bersikap .....",["Objektif","Subjektif","Independent","Sesuai keinginan perusahaan","Taat pada kode etik profesi"],2],
+["Laporan keuangan dapat digunakan berbagai pihak untuk pengambilan keputusan. Manfaat laporan keuangan bagi manajemen perusahaan dan investor adalah ....",["Memperhitungkan prospek perusahaan sebelum memutuskan penanaman modal dan pengambilan keputusan apakah akan memberikan pinjaman","Mengetahui laba perusahaan sebagai masukan dalam menentukan pajak yang akan diterima","Dasar alasan untuk tetap bekerja di perusahaan atau berhenti, dan pertimbangan menambah atau mengurangi modal","Sebagai masukan untuk menentukan apakah menambah atau mengurangi modal, dan mengetahui perkembangan usaha untuk menentukan kebijakan","Mengetahui perkembangan usaha perusahaan untuk menentukan kebijakan yang akan diambil dan pertimbangan apakah akan menambah atau mengurangi modal"],4],
+["Informasi akuntansi harus memenuhi kebutuhan penggunanya dalam mengambil keputusan ekonomi. Hal ini sesuai dengan syarat kualitatif laporan keuangan, KECUALI ....",["Relevan: pelaporan dibuat sehingga dapat dipakai sebagai dasar pengambilan keputusan","Netral: informasi dibuat dan ditujukan untuk kepentingan tertentu dan bukan untuk kebutuhan umum","Daya uji: informasi dapat diuji kebenarannya oleh penguji independen dengan metode pengukuran yang sama","Dapat dimengerti: menggunakan istilah sesuai tingkat pengetahuan pemakainya","Tepat waktu: disampaikan tepat waktu agar pengambilan keputusan tidak tertunda"],1],
+["Asumsi dasar akuntansi yang menyebutkan bahwa kegiatan ekonomi perusahaan harus terpisah dari kegiatan pihak lain maupun pemiliknya, atau perusahaan merupakan subjek yang berdiri sendiri adalah ....",["Economic entity assumption (Kesatuan usaha)","Going concern assumption (Kelangsungan usaha)","Monetary unit assumption (Unit moneter)","Accrual basic assumption (Dasar akrual)","Accounting period assumption (Periode akuntansi)"],0],
+["Utang jangka panjang wajib dilunasi perusahaan dengan jangka waktu lebih dari satu periode akuntansi. Komponen yang termasuk utang jangka panjang adalah ....",["Beban yang masih harus dibayar dan utang usaha","Pendapatan diterima di muka dan utang bank","Wesel bayar dan hipotek","Obligasi dan wesel bayar","Hipotek dan utang bank"],4],
+["Salah satu pertimbangan investor menanamkan investasi di sebuah perusahaan adalah goodwill. Dilihat dari pengelompokannya, goodwill termasuk akun ...",["Harta tetap","Harta lancar","Harta tidak berwujud","Investasi jangka panjang","Investasi jangka pendek"],2],
+["Rumus persamaan dasar akuntansi yang sesuai adalah .....",["Harta = pendapatan – beban","Harta = utang – modal","Aktiva = Pasiva","Aktiva = ekuitas + pendapatan","Aset = ekuitas + pendapatan"],2],
+["Seorang pemilik usaha salon membeli peralatan salon secara tunai untuk mengganti peralatan yang lama. Transaksi tersebut mempengaruhi akun .....",["Kas dan modal","Kas dan utang","Modal dan utang","Modal dan peralatan","Kas dan peralatan salon"],4],
+["Transaksi yang mengakibatkan perubahan pada HARTA dan UTANG adalah .....",["Penerimaan pendapatan dari pelanggan","Pembayaran sewa gedung secara tunai","Pembelian perlengkapan kantor secara tunai","Pembayaran angsuran utang pada bank","Pengambilan uang untuk keperluan pribadi"],3],
+["Transaksi yang mengakibatkan perubahan pada HARTA dengan HARTA adalah .....",["Penjualan mesin fotocopi bekas seharga Rp 6.000.000,00","Pembelian kendaraan Rp 12.000.000,00","Perusahaan memperoleh pinjaman bank Rp 50.000.000,00","Pembayaran angsuran utang pada bank","Pengambilan uang untuk keperluan pribadi"],0],
+["Pada persamaan akuntansi tercatat akun aktiva bertambah Rp 7.000.000,00 dan modal bertambah Rp 4.000.000,00. Keseimbangan akan tercapai jika akun utang mengalami ....",["Pengurangan Rp 3.000.000,00","Penambahan Rp 3.000.000,00","Pengurangan Rp 4.000.000,00","Penambahan Rp 4.000.000,00","Penambahan Rp 11.000.000,00"],1],
+["Jika menggunakan kode desimal kelompok, akun piutang usaha (1.1.3). Dari nomor akun tersebut angka 1 yang kedua mempunyai arti .....",["Harta","Piutang","Harta Lancar","Harta Tetap","Pengambilan uang untuk keperluan pribadi"],2],
+["Transaksi Bengkel \"Ramai\" Desember 2023:\n(1) 1 Des menginvestasikan Rp 20.000.000 sebagai modal.\n(2) 3 Des membayar beban sewa ruangan Rp 5.000.000.\n(3) 5 Des membeli perlengkapan tunai Rp 3.000.000.\n(4) 7 Des membeli peralatan bengkel Rp 4.000.000, dibayar tunai Rp 1.000.000, sisanya angsuran.\n(5) 9 Des menerima pendapatan jasa Rp 1.500.000.\nTransaksi yang mempengaruhi modal dalam persamaan akuntansi adalah ....",["(1), (2), dan (3)","(1), (2), dan (5)","(2), (3), dan (4)","(2), (4), dan (5)","(3), (4), dan (5)"],1],
+["Transaksi: (1) 5 Juli 2016 dibeli perlengkapan toko Rp 2.500.000, baru dibayar Rp 1.000.000, sisanya dibayar kemudian. (2) 7 Juli 2016 diterima pembayaran pelanggan atas perbaikan kendaraan Rp 4.000.000 dari seharusnya Rp 5.500.000, sisanya diterima kemudian. (3) 9 Juli 2016 dibayar gaji 2 karyawan masing-masing Rp 500.000.\nPencatatan ke persamaan akuntansi yang benar adalah ....",["Kas (1.000.000) | Perlengkapan 2.500.000 | Utang 1.500.000; 7 Juli: Kas 4.000.000, Piutang 1.500.000, Modal (pendapatan jasa) 5.500.000; 9 Juli: Kas (1.000.000), Modal (beban gaji) (1.000.000)","Kas (1.500.000) | Perlengkapan 2.500.000 | Utang 1.000.000; 7 Juli: Kas 4.000.000, Piutang 1.500.000, Modal 5.500.000; 9 Juli: Kas (1.000.000), Modal 1.000.000","Kas (1.000.000) | Perlengkapan 2.500.000 | Utang 1.500.000; 7 Juli: Kas 5.500.000, Piutang 1.500.000, Modal 4.000.000; 9 Juli: Kas (1.000.000), Modal 1.000.000","Kas (1.000.000) | Perlengkapan 2.500.000 | Utang 1.500.000; 7 Juli: Kas 4.000.000, Piutang 1.500.000, Modal 5.500.000; 9 Juli: Kas (500.000), Modal 500.000","Kas (2.500.000) | Perlengkapan 1.000.000 | Utang 1.500.000; 7 Juli: Kas 5.500.000, Piutang 1.500.000, Modal 4.000.000; 9 Juli: Kas (500.000), Modal 500.000"],0],
+["Persamaan akuntansi \"Salon Rosalia\" Januari 2016 (saldo awal: Kas 5.000.000, Piutang 400.000, Perlengkapan 1.000.000, Peralatan 1.200.000, Utang Bank 2.700.000, Modal 4.900.000). Pencatatan transaksi yang TIDAK TEPAT dilakukan oleh Salon Rosalia adalah ....",["Tgl 3 Jan membeli perlengkapan tunai Rp 400.000","Tgl 10 Jan membayar cicilan bank Rp 300.000 dengan bunga Rp 15.000","Tgl 15 Jan menerima pendapatan Rp 1.200.000 secara tunai (dicatat: Kas 1.000.000, Piutang 200.000, Modal 1.200.000)","Tgl 17 Jan membayar tagihan listrik Rp 150.000","Tgl 20 Jan menerima pelunasan piutang Rp 200.000"],2],
+["Saldo akun \"WARNA WARNI\": Kas Rp 800.000; Wesel tagih Rp 700.000; Sewa dibayar di muka Rp 1.000.000; Bunga diterima di muka Rp 500.000; Peralatan Rp 4.000.000; Hipotek Rp 2.000.000; Gedung Rp 10.000.000. Jumlah harta lancar sebesar ...",["Rp 1.500.000,00","Rp 1.800.000,00","Rp 2.000.000,00","Rp 2.500.000,00","Rp 3.000.000,00"],3],
+["Karakteristik perusahaan jasa (A): 1 Intangibility, 2 Inseparability, 3 Variability, 4 Perishability. Pengertian (B): 1 Jasa tidak berwujud fisik namun bisa dirasakan manfaatnya; 2 Jasa tidak dapat disimpan untuk dijual kembali di waktu berbeda; 3 Jenis dan kualitas layanan tidak dapat distandarkan dengan pasti; 4 Perusahaan jasa memproduksi jasa bersamaan dengan penjualannya.\nPasangan yang benar adalah ....",["(A-1)–(B-1) dan (A-2)–(B-3)","(A-2)–(B-1) dan (A-3)–(B-2)","(A-3)–(B-3) dan (A-4)–(B-2)","(A-4)–(B-4) dan (A-1)–(B-1)","(A-1)–(B-2) dan (A-2)–(B-4)"],2],
+["Pernyataan tentang bukti transaksi:\n(1) Kuitansi dibuat oleh pihak yang mengeluarkan uang.\n(2) Faktur adalah bukti pembelian/penjualan barang dagangan secara kredit yang dibuat penjual.\n(3) Nota kontan adalah bukti pembelian tunai yang dibuat penjual.\n(4) Nota kredit adalah bukti penerimaan pengembalian barang yang dibuat pembeli.\n(5) Bukti memorial adalah bukti internal untuk mencatat peristiwa ekonomi di dalam perusahaan.\nPernyataan yang benar adalah ....",["(1), (2), dan (3)","(1), (2), dan (5)","(2), (3), dan (4)","(2), (3), dan (5)","(3), (4), dan (5)"],3],
+["Bengkel Rahmat membeli kendaraan seharga Rp 125.000.000 secara tunai dari Dealer di Tegal. Bukti transaksi yang diterima berupa .....",["Cek","Nota","Faktur","Kuitansi","Nota Kredit"],1],
+["Jurnal memiliki fungsi historis, mencatat, analisis, instruktif, dan informatif. Pernyataan yang merupakan fungsi instruktif dari jurnal adalah .....",["Memindahkan ke buku besar sesuai dengan jumlah posisinya","Mencatat semua transaksi perusahaan","Memberi keterangan kegiatan perusahaan sehari-hari","Menghasilkan jumlah yang akan di debit dan di kredit","Merupakan tempat mencatat transaksi secara kronologis"],0],
+["Transaksi Bengkel Ilham Motor: (1) 1 Mar 2017 investasi uang Rp 25.000.000 sebagai modal. (2) 3 Mar bayar sewa ruangan Rp 6.000.000. (3) 4 Mar beli perlengkapan tunai Rp 4.000.000. (4) 6 Mar beli peralatan Rp 10.000.000, dibayar tunai Rp 5.000.000, sisanya kredit. (5) 10 Mar diterima pendapatan jasa servis Rp 2.000.000.\nTransaksi yang menyebabkan nilai aset bertambah adalah ....",["(1), (3), dan (4)","(1), (4), dan (5)","(2), (3), dan (4)","(2), (3), dan (5)","(3), (4), dan (5)"],1],
+["Transaksi Mbak Maimun:\n(1) Beli perlengkapan tunai: perlengkapan (+) debit, kas (-) kredit.\n(2) Beli alat dekorasi kredit: peralatan (+) debit, utang usaha (+) kredit.\n(3) Terima uang jasa: kas (+) debit, pendapatan jasa (+) kredit.\n(4) Bayar utang bulan lalu: kas (-) debit, utang (-) kredit.\n(5) Bayar gaji: kas (+) debit, beban gaji (-) kredit.\nPencatatan mekanisme debit dan kredit yang benar adalah ....",["(1), (2), dan (3)","(1), (2), dan (4)","(2), (3), dan (4)","(2), (3), dan (5)","(3), (4), dan (5)"],0],
+["Dibeli peralatan bengkel seharga Rp 5.000.000 dari Toko Jaya Abadi Motor. Baru dibayar tunai Rp 2.000.000 dan sisanya secara kredit. Pencatatan dalam jurnal umum adalah ....",["Debit Peralatan Bengkel 5.000.000; Kredit Kas 5.000.000","Debit Peralatan Bengkel 5.000.000; Kredit Kas 2.000.000 dan Utang Usaha 3.000.000","Debit Peralatan Bengkel 5.000.000; Kredit Utang Usaha 5.000.000","Debit Peralatan Bengkel 5.000.000; Kredit Utang Usaha 2.000.000 dan Kas 3.000.000","Debit Peralatan Bengkel 5.000.000; Kredit Kas 2.000.000 dan Piutang Usaha 3.000.000"],1],
+["Jurnal umum Loundry \"Cemerlang\" April 2017: 4 Apr Kas 2.000.000 & Piutang Usaha 250.000 (D) / Pendapatan Usaha 2.250.000 (K); 7 Apr Perlengkapan 2.000.000 (D) / Kas 500.000 & Utang Usaha 1.500.000 (K); 12 Apr Utang Usaha 750.000 (D) / Kas 750.000 (K).\nPosting ke buku besar yang benar adalah ....",["Kas: 4 Apr D 2.000.000; 7 Apr K 500.000; 12 Apr D 750.000","Piutang Usaha: 4 Apr K 250.000","Perlengkapan: 7 Apr D 2.000.000, saldo kredit 2.000.000","Utang Usaha: 7 Apr K 1.500.000; 12 Apr D 750.000 (saldo kredit 750.000)","Pendapatan Usaha: 4 Apr K 2.250.000, saldo debit 2.250.000"],3],
+["Neraca saldo Perusahaan Kencana 31 Des 2022: Asuransi dibayar di muka Rp 2.400.000; Beban iklan Rp 1.500.000. Data penyesuaian: (1) Asuransi dibayar 1 Okt 2022 untuk jangka waktu satu tahun. (2) Iklan dibayar 1 Sep 2022 untuk 10 kali terbit, sampai 31 Des 2022 sudah terbit 8 kali.\nJurnal penyesuaian yang benar untuk asuransi adalah ....",["Debit Asuransi dibayar di muka 1.800.000; Kredit Beban asuransi 1.800.000","Debit Beban asuransi 1.800.000; Kredit Asuransi dibayar di muka 1.800.000","Debit Beban asuransi 600.000; Kredit Asuransi dibayar di muka 600.000","Debit Beban iklan 300.000; Kredit Iklan dibayar di muka 300.000","Debit Iklan dibayar di muka 1.200.000; Kredit Beban iklan 1.200.000"],2],
+["PT Cakra Utama memiliki obligasi PT Buana Raya nilai nominal Rp 10.000.000 berbunga 15% per tahun, bunga diterima tiap 1 Maret dan 1 September. Jurnal penyesuaian pada akhir tahun adalah ....",["Debit Beban bunga 500.000; Kredit Utang bunga 500.000","Debit Beban bunga 750.000; Kredit Utang bunga 750.000","Debit Kas 500.000; Kredit Pendapatan bunga 500.000","Debit Piutang bunga 750.000; Kredit Pendapatan bunga 750.000","Debit Piutang bunga 500.000; Kredit Pendapatan bunga 500.000"],4],
+["Data keuangan satu periode: Pendapatan jasa Rp 10.000.000; Pendapatan komisi Rp 2.000.000; Beban usaha Rp 3.500.000; Beban bunga Rp 1.500.000. Pada akhir periode perusahaan akan memperoleh ...",["Laba Rp 7.000.000","Rugi Rp 7.000.000","Laba Rp 6.500.000","Rugi Rp 6.500.000","Laba Rp 5.000.000"],0],
+["Pak Deni mencatat data periode 31 Januari 2024: Modal awal Rp 10.000.000; Laba Rp 7.000.000; Prive Rp 3.000.000; Modal akhir Rp 14.000.000. Dari data tersebut terjadi penambahan modal sebesar .....",["Rp 7.000.000","Rp 6.000.000","Rp 4.000.000","Rp 3.000.000","Rp 2.000.000"],2],
+["Data salon Nisa 31 Maret 2024: Modal awal Rp 11.000.000; Laba Rp 8.000.000; Prive Rp 2.000.000. Besarnya modal akhir adalah .....",["Rp 17.000.000","Rp 16.000.000","Rp 14.000.000","Rp 13.000.000","Rp 12.000.000"],0],
+["Akun riil merupakan saldo akun yang terbawa dari satu periode ke periode berikutnya (harta, utang, dan modal). Akun ini dicatat pada kertas kerja kolom ....",["Neraca saldo","Penyesuaian","Laba atau rugi","Neraca saldo disesuaikan","Neraca"],4],
+["Ketika akhir periode akuntansi setiap badan usaha menyusun laporan keuangan (laba rugi, perubahan modal, neraca). Data untuk membantu menyusun laporan keuangan diambil dari .....",["Neraca saldo","Penyesuaian","Kertas kerja","Jurnal umum","Buku besar"],2]
+];
+const ES=[
+["Para pemakai informasi keuangan membutuhkan informasi yang berbeda sesuai kepentingan mereka. Untuk itu dibuat bidang-bidang dalam Akuntansi. Jelaskan minimal 2 (dua) bidang akuntansi!","Contoh jawaban:\n• Akuntansi keuangan: pencatatan dan pelaporan keuangan perusahaan untuk pihak eksternal (investor, kreditur, pemerintah).\n• Akuntansi manajemen: menyediakan informasi untuk manajemen dalam perencanaan dan pengendalian.\n• Akuntansi biaya: perencanaan, penetapan, dan pengendalian biaya produksi serta harga pokok.\n• Akuntansi perpajakan / pemeriksaan (auditing) / anggaran / pemerintahan."],
+["Catatlah transaksi berikut ke dalam jurnal umum!\n• 1 Maret 2023 Ny. Suharti mendirikan usaha jahit \"Suharti Modiste\" dengan menyerahkan uang tunai Rp 20.000.000.\n• 3 Maret membeli perlengkapan jahit Rp 800.000 dan peralatan seharga Rp 3.000.000, baru dibayar Rp 1.800.000.","Kunci jawaban:\n1 Mar 2023  Kas  Rp 20.000.000 (D)\n                         Modal Suharti  Rp 20.000.000 (K)\n3 Mar 2023  Perlengkapan  Rp 800.000 (D)\n                    Peralatan  Rp 3.000.000 (D)\n                         Kas  Rp 1.800.000 (K)\n                         Utang Usaha  Rp 2.000.000 (K)"],
+["Jurnal mempunyai 5 fungsi. Sebutkan dan jelaskan salah satunya!","Fungsi jurnal:\n1. Historis: mencatat transaksi secara kronologis.\n2. Mencatat: semua transaksi dicatat.\n3. Analisis: menganalisis akun yang didebit dan dikredit.\n4. Instruktif: memberi perintah memindahkan (posting) ke buku besar.\n5. Informatif: memberi keterangan/informasi tentang transaksi.\n(Cukup jelaskan salah satu.)"],
+["Jelaskan pihak-pihak pemakai informasi akuntansi!","Contoh jawaban:\n• Pemilik/investor: menilai prospek usaha dan bagian laba.\n• Manajemen: menentukan kebijakan perusahaan.\n• Kreditor: menilai kemampuan membayar pinjaman.\n• Karyawan: menilai kestabilan usaha, gaji, dan bonus.\n• Pemerintah: menetapkan pajak.\n• Masyarakat/pelanggan/pemasok: mengetahui perkembangan perusahaan."],
+["Sanggar Tari Lestari per 31 April 2024: pendapatan jasa Rp 15.000.000; pendapatan sewa Rp 2.500.000; beban usaha Rp 5.000.000; beban di luar usaha Rp 450.000. Buatlah laporan laba/rugi!","Laporan Laba Rugi Sanggar Tari Lestari\nPendapatan jasa            Rp 15.000.000\nPendapatan sewa           Rp 2.500.000\nTotal pendapatan           Rp 17.500.000\nBeban usaha                  (Rp 5.000.000)\nBeban di luar usaha       (Rp 450.000)\nTotal beban                   (Rp 5.450.000)\nLaba bersih                    Rp 12.050.000"]
+];
+
+const EX=["Luca Pacioli, matematikawan Italia, dikenal sebagai bapak akuntansi modern karena memperkenalkan sistem pembukuan berpasangan.", "Buku Summa (1494) memuat praktik pembukuan berpasangan atau sistem continental (metode Venesia).", "Pemerintah (melalui pajak) memerlukan informasi akuntansi untuk menetapkan pajak sesuai tarif yang berlaku.", "Akuntansi keuangan menghasilkan laporan keuangan yang ditujukan untuk pihak eksternal perusahaan.", "Akuntansi biaya mengurus perencanaan, penetapan, dan pengendalian biaya produksi serta harga pokok barang.", "Akuntan publik bekerja independen: memeriksa laporan keuangan lalu memberi pendapat tentang kewajarannya.", "Akuntan pendidik bertugas mengajar, meneliti, dan mengembangkan ilmu akuntansi. Bu Sinta termasuk di sini.", "Pemerintah memerlukan informasi akuntansi perusahaan terutama untuk menetapkan pajak.", "Calon investor memakai laporan keuangan untuk menilai prospek usaha sebelum menanamkan modal.", "Akuntan publik harus independen agar hasil pemeriksaannya tidak memihak siapa pun.", "Manajemen dan investor memakai laporan keuangan untuk melihat perkembangan usaha, menentukan kebijakan, dan menambah atau mengurangi modal.", "Netral berarti informasi ditujukan untuk kebutuhan umum, bukan kepentingan tertentu. Pilihan B membalik maknanya, jadi itu yang salah.", "Economic entity assumption: kegiatan perusahaan harus dipisahkan dari kegiatan pemiliknya dan pihak lain.", "Utang jangka panjang jatuh tempo lebih dari satu periode. Hipotek dan utang bank termasuk di dalamnya.", "Goodwill tidak punya wujud fisik, sehingga masuk kelompok harta tidak berwujud.", "Persamaan dasar akuntansi: Aktiva = Pasiva (Utang + Modal).", "Membeli peralatan baru secara tunai membuat peralatan bertambah dan kas berkurang.", "Membayar angsuran utang bank mengurangi kas (harta) sekaligus utang.", "Menjual mesin bekas secara tunai: kas bertambah, mesin berkurang. Keduanya sama-sama harta.", "Aktiva = Utang + Modal. Aktiva naik 7 juta, modal naik 4 juta, maka utang harus naik 3 juta.", "Kode 1.1.3: angka 1 pertama = harta, angka 1 kedua = harta lancar, angka 3 = nomor urut akun piutang usaha.", "Modal dipengaruhi oleh investasi (1), beban sewa (2), dan pendapatan jasa (5). Transaksi (3) dan (4) hanya mengubah harta dan utang.", "5 Juli: perlengkapan +2,5jt, kas -1jt, utang +1,5jt. 7 Juli: kas +4jt, piutang +1,5jt, pendapatan jasa +5,5jt. 9 Juli: gaji 2 x 500rb = 1jt mengurangi kas dan modal.", "Pendapatan tunai 1,2jt seharusnya semuanya menambah kas. Dicatat sebagian ke piutang, jadi tidak tepat.", "Harta lancar = Kas 800rb + Wesel tagih 700rb + Sewa dibayar di muka 1jt = 2,5jt.", "Variability = kualitas tidak bisa distandarkan (B-3). Perishability = jasa tidak bisa disimpan (B-2).", "(1) Kuitansi dibuat oleh pihak yang MENERIMA uang. (4) Nota kredit dibuat oleh PENJUAL. Pernyataan (2), (3), (5) benar.", "Pembelian tunai dibuktikan dengan nota (nota kontan). Faktur dipakai untuk transaksi kredit.", "Fungsi instruktif: jurnal memberi perintah memindahkan (posting) ke buku besar sesuai posisinya.", "Aset bertambah pada (1) kas +25jt, (4) peralatan +10jt dengan kas -5jt, dan (5) kas +2jt. Sewa mengurangi kas, perlengkapan tunai hanya menukar aset.", "(1), (2), (3) benar. (4) seharusnya Utang di debit dan Kas di kredit. (5) Beban gaji didebit dan kas dikredit.", "Peralatan didebit 5jt. Kas dikredit 2jt (tunai) dan Utang Usaha dikredit 3jt (sisa kredit).", "Utang Usaha: kredit 1,5jt (7 Apr) lalu debit 750rb (12 Apr), jadi saldo kredit 750rb.", "Asuransi 2,4jt untuk 12 bulan. Okt-Des = 3 bulan, jadi 2,4jt / 12 x 3 = 600rb. Debit Beban asuransi, kredit Asuransi dibayar di muka.", "Bunga 15% x 10jt = 1,5jt per tahun. Sejak 1 Sep sampai 31 Des = 4 bulan, jadi 500rb dicatat sebagai Piutang bunga.", "Pendapatan 10jt + 2jt = 12jt. Beban 3,5jt + 1,5jt = 5jt. Laba = 12jt - 5jt = 7jt.", "Penambahan modal = Laba - Prive = 7jt - 3jt = 4jt.", "Modal akhir = Modal awal + Laba - Prive = 11jt + 8jt - 2jt = 17jt.", "Akun riil (harta, utang, modal) tidak ditutup, jadi dicatat pada kolom Neraca di kertas kerja.", "Laporan keuangan disusun dengan data dari kertas kerja."];
+const L="ABCDE",$=id=>document.getElementById(id),T=MC.length+ES.length;
+let i=-1,sc=0,st=0,ans=[];
+const bot=t=>`<div class="av">🤖</div><div class="bub"><small>Riski Bot</small>${t}</div>`;
+const app=$("app"),nb=$("nb");
+function head(){const pct=Math.max(i,0)/T*100;return `<div class="top"><h1>Ekonomi Kelas 12</h1><span class="chip">${i+1}/${T}</span><span class="chip sc">⭐ ${sc}</span></div><div class="bar"><i style="width:${pct}%"></i></div>`}
+function btn(t,f){nb.textContent=t;nb.onclick=f;nb.classList.remove("show");void nb.offsetWidth;nb.classList.add("show")}
+function start(){i=-1;sc=0;st=0;ans=[];nb.classList.remove("show");
+app.innerHTML=`<div class="card start"><div class="emoji">📚</div><h2>Ekonomi Kelas 12</h2><p>Penilaian Sumatif Akhir Semester<br>Tahun Pelajaran 2025/2026</p><div class="stats"><div><strong>${MC.length}</strong>Pilihan Ganda</div><div><strong>${ES.length}</strong>Uraian</div></div><p>Jawab dan langsung ketahui benar atau salahnya!</p></div>`;
+btn("Mulai Kuis 🚀",()=>{i=0;show()})}
+function show(){if(i>=T)return end();i<MC.length?mc():es()}
+function mc(){const m=MC[i];
+app.innerHTML=head()+`<div class="card" id="cd"><span class="tag">Pilihan Ganda</span><p class="q">${i+1}. ${m[0]}</p>${m[1].map((o,j)=>`<button class="opt" data-j="${j}"><b>${L[j]}</b><span>${o}</span></button>`).join("")}<div class="fb" id="fb"></div><div class="ex" id="ex"></div></div>`;
+nb.classList.remove("show");
+app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.j))}
+function pick(j){const m=MC[i],o=document.querySelectorAll(".opt"),fb=$("fb");
+if($("cd").classList.contains("locked"))return;
+$("cd").classList.add("locked");ans[i]=j;o[m[2]].classList.add("ok");
+if(j===m[2]){sc++;st++;const P=["Mantap! Jawabanmu tepat sekali 🎉","Keren banget, kamu paham materinya! 👏","Betul! Otakmu encer nih ✨","Perfect! Pertahankan ya 💯","Wah hebat, itu jawaban yang benar! 🌟","Top markotop! Lanjut terus 🔥"];
+let t=P[Math.floor(Math.random()*P.length)];if(st>=3)t+=`<br>🔥 ${st} jawaban benar berturut-turut!`;
+fb.className="fb ok";fb.innerHTML=bot(t)}
+else{st=0;o[j].classList.add("no");const E=["Belum tepat, tapi jangan menyerah! 💪","Yah, kurang pas. Tenang, ini buat belajar 😊","Hampir! Catat dulu ya jawabannya 📝"];
+fb.className="fb no";fb.innerHTML=bot(E[Math.floor(Math.random()*E.length)]+`<br>Jawaban benar: <b>${L[m[2]]}</b>`)}
+$("ex").innerHTML="<b>💡 Penjelasan</b>"+EX[i];$("ex").style.display="block";
+setTimeout(()=>fb.scrollIntoView({behavior:"smooth",block:"center"}),150);
+document.querySelector(".chip.sc").textContent="⭐ "+sc;
+btn(i===T-1?"Lihat Hasil 🏆":"Lanjut ➜",()=>{i++;show()})}
+function es(){const e=ES[i-MC.length];
+app.innerHTML=head()+`<div class="card"><span class="tag">Uraian</span><p class="q">${i+1}. ${e[0]}</p><textarea placeholder="Tulis jawabanmu di sini..."></textarea><button class="btn t" id="kb" style="margin-top:10px">Lihat kunci jawaban</button><div class="key" id="ky">${e[1]}</div></div>`;
+btn(i===T-1?"Lihat Hasil 🏆":"Lanjut ➜",()=>{i++;show()});
+$("kb").onclick=()=>$("ky").classList.toggle("show")}
+function end(){const n=MC.length,v=Math.round(sc/n*100),w=n-sc;
+const msg=v>=90?["🏆","Luar biasa!"]:v>=75?["🎉","Hebat, pertahankan!"]:v>=60?["👍","Lumayan, ayo tingkatkan!"]:["💪","Jangan menyerah, coba lagi!"];
+const bad=MC.map((m,k)=>[m,k]).filter(([m,k])=>ans[k]!==m[2]);
+app.innerHTML=`<div class="card end"><div class="emoji">${msg[0]}</div><h2>${msg[1]}</h2><div class="ring"><svg width="180" height="180"><circle class="bg" cx="90" cy="90" r="75"/><circle class="fg" id="fg" cx="90" cy="90" r="75"/></svg><span id="num">0</span></div><div class="stats"><div class="g"><strong>${sc}</strong>Benar</div><div class="r"><strong>${w}</strong>Salah</div><div><strong>${n}</strong>Total PG</div></div><div class="fb ok" style="display:flex;text-align:left;margin:0 0 12px">${bot(v>=75?"Kerja bagus! Riski Bot bangga sama kamu 🎓":v>=60?"Sudah lumayan! Pelajari lagi yang salah, pasti naik 📈":"Semangat! Baca lagi materinya, Riski Bot yakin kamu bisa 🤝")}</div><p style="color:var(--tv);font-size:13px">Soal uraian (${ES.length}) tidak dihitung dalam skor.</p>${bad.length?`<div class="rv"><b>Soal yang perlu dipelajari:</b>${bad.map(([m,k])=>`<div>${k+1}. ${m[0].slice(0,90)}…<br><em>Jawaban: ${L[m[2]]}. ${m[1][m[2]].slice(0,80)}</em></div>`).join("")}</div>`:""}</div>`;
+setTimeout(()=>{$("fg").style.strokeDashoffset=471*(1-v/100);let c=0;const t=setInterval(()=>{c++;$("num").textContent=c;if(c>=v)clearInterval(t)},1400/Math.max(v,1))},100);
+
+btn("Ulangi Kuis 🔄",start);scrollTo(0,0)}
+start();
+</script>
+</body>
+</html>
